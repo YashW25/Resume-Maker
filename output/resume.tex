@@ -1,0 +1,144 @@
+\documentclass[a4paper,10pt]{article}
+\usepackage[margin=0.5in]{geometry}
+\usepackage{xcolor}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage{parskip}
+\usepackage{setspace}
+\usepackage{graphicx}
+\usepackage{background}
+\usepackage{paracol}
+\usepackage[T1]{fontenc}
+
+% -------- Colors --------
+\definecolor{primary}{HTML}{2E5A88}      % Professional blue
+\definecolor{secondary}{HTML}{6CACE4}    % Lighter blue
+\definecolor{accent}{HTML}{FF6B35}       % Vibrant orange for accents
+\definecolor{lightgray}{HTML}{F5F5F5}    % Light background
+\definecolor{darkgray}{HTML}{424242}     % Dark text
+
+% -------- Background Pattern --------
+\backgroundsetup{
+    scale=1,
+    color=black,
+    opacity=0.05,
+    angle=0,
+    contents={
+      \begin{tikzpicture}[remember picture, overlay]
+        \draw[step=10pt, line width=0.3pt] (current page.south west) grid (current page.north east);
+      \end{tikzpicture}
+    }
+}
+
+% -------- Section Style --------
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{primary}}
+  {}{0em}{}
+  [\vspace{0.2em}\titlerule]
+
+% -------- Header Style --------
+\newcommand{\header}[1]{%
+  \begin{tikzpicture}[remember picture,overlay]
+    \fill[primary] (current page.north west) rectangle ([yshift=-3.5cm] current page.north east);
+    \fill[accent] (current page.north west) rectangle ([xshift=1.5cm, yshift=-3.5cm] current page.north west);
+    \node[anchor=north west, xshift=2cm, yshift=-1.5cm] at (current page.north west) 
+      {\Huge\bfseries\color{white}#1};
+  \end{tikzpicture}
+  \vspace{2.2cm}
+}
+
+% -------- Circular Skill Meter --------
+% Customize in Flask app if desired
+\newcommand{\skillcircle}[2]{%
+  \begin{tikzpicture}[baseline=-0.5ex]
+    % Gradient fill for the circle background
+    \shade[draw=black, line width=0.5pt, inner color=primary, outer color=secondary] (0,0) circle (1em);
+    \draw[fill=primary, draw=none] (0,0) -- (0:1em) arc (0:#2*3.6:1em) -- cycle;
+    \node at (0,0) {\small\color{white}\bfseries #1\%};
+  \end{tikzpicture}%
+  \hspace{0.5em}%
+}
+
+% -------- Icon Shortcut --------
+\newcommand{\icon}[1]{\color{accent}\faIcon{#1}\hspace{0.3em}\color{darkgray}}
+
+% -------- Contact Info --------
+\newcommand{\contactinfo}{%
+  \begin{center}
+    \icon{envelope} \href{mailto:yashwarulkar25@gmail.com}yashwarulkar25@gmail.com \quad
+    \icon{phone} 09561485909 \quad
+    \icon{linkedin} \href{https://linkedin.com/in/linkdin.com}linkdin.com \quad
+    \icon{github} \href{https://github.com/gi.com}gi.com
+  \end{center}%
+}
+
+% -------- Hyperlink Color --------
+\hypersetup{
+  colorlinks=true,
+  linkcolor=primary,
+  urlcolor=secondary
+}
+
+% -------- Itemize Style --------
+\setlist[itemize]{leftmargin=*, itemsep=1.5pt, topsep=3pt, partopsep=0pt}
+\setlist[itemize,1]{label={\color{accent}$\bullet$}}
+
+\begin{document}
+\pagestyle{empty}
+\setstretch{1.05}
+\fontfamily{\sfdefault}\selectfont
+\color{darkgray}
+\footnotesize
+
+% === Header ===
+\headerYash Warulkar
+\contactinfo
+
+\vspace{0.3cm}
+
+% === Two Column Layout ===
+\begin{paracol}{2}
+\setlength{\columnsep}{1cm}
+
+% --- Left Column ---
+\begin{leftcolumn}
+
+\section*{\icon{user} Profile}
+{{profile}}
+
+\section*{\icon{tools} Technical Skills}
+a srhgsrg hsrhzgf hbsr hrsh s
+
+\section*{\icon{chart-pie} Skill Level}
+{{skill_level}}
+
+\section*{\icon{globe} Languages}
+{{languages}}
+
+\section*{\icon{link} Project Links}
+s rahgzra ghawerg rzg arg rag ar
+
+\section*{\icon{graduation-cap} Education}
+agasgaswgsa sf ssrag asfg arhg arsh 
+
+\end{leftcolumn}
+
+% --- Right Column ---
+\begin{rightcolumn}
+
+\section*{\icon{briefcase} Experience}
+zs gszrg zsrh gzsr hzsr sb h
+
+\section*{\icon{lightbulb} Projects}
+{{projects_details}}
+
+\section*{\icon{award} Achievements}
+sz gzsdf gszdg zsg zsg zsdg
+
+\end{rightcolumn}
+\end{paracol}
+
+\end{document}

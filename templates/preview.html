@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Preview Your Resume Data</h2>
+<div>
+    <p><strong>Name:</strong> {{ data.name }}</p>
+    <p><strong>Email:</strong> {{ data.email }}</p>
+    <p><strong>Phone:</strong> {{ data.phone }}</p>
+    <p><strong>LinkedIn:</strong> {{ data.linkedin }}</p>
+    <p><strong>GitHub:</strong> {{ data.github }}</p>
+    <p><strong>Education:</strong><br>{{ data.education|replace('\n','<br>')|safe }}</p>
+    <p><strong>Skills:</strong><br>{{ data.skills|replace('\n','<br>')|safe }}</p>
+    <p><strong>Projects:</strong><br>{{ data.projects|replace('\n','<br>')|safe }}</p>
+    <p><strong>Experience:</strong><br>{{ data.experience|replace('\n','<br>')|safe }}</p>
+    <p><strong>Achievements:</strong><br>{{ data.achievements|replace('\n','<br>')|safe }}</p>
+</div>
+
+<h3 class="mt-4">Choose a Resume Style to Download:</h3>
+<div class="row">
+    {% for tpl, label in templates %}
+    <div class="col-md-4 mb-3">
+        <div class="card">
+            <div class="card-header">{{ label }}</div>
+                <div class="card-body">
+                <form method="GET" action="{{ url_for('preview_resume') }}" target="_blank">
+                    <input type="hidden" name="template" value="{{ tpl }}">
+                    <button type="submit" class="btn btn-outline-primary w-100">Preview {{ label }}</button>
+                </form>
+                </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+
+{% endblock %}

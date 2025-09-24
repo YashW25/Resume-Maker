@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume - {{ data.name }}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* CSS Variables for consistent theming */
+        :root {
+            --primary: #2E5A88;
+            --secondary: #6CACE4;
+            --accent: #FF6B35;
+            --lightgray: #F5F5F5;
+            --darkgray: #424242;
+            --white: #FFFFFF;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            --border-radius: 8px;
+        }
+        
+        /* Base styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--darkgray);
+            background-color: var(--lightgray);
+            padding: 20px;
+        }
+        
+        .resume-container {
+            max-width: 210mm;
+            min-height: 297mm;
+            margin: 0 auto;
+            background-color: var(--white);
+            box-shadow: var(--shadow);
+            position: relative;
+            overflow: hidden;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            grid-template-rows: auto 1fr;
+            gap: 0;
+        }
+        
+        /* Header styles */
+        .header {
+            grid-column: 1 / -1;
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 40px 40px 20px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 40px;
+            height: 100%;
+            background-color: var(--accent);
+        }
+        
+        .header h1 {
+            font-size: 36px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 14px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .contact-item i {
+            color: var(--accent);
+        }
+        
+        .contact-item a {
+            color: var(--white);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .contact-item a:hover {
+            color: var(--secondary);
+        }
+        
+        /* Column layout */
+        .left-column, .right-column {
+            padding: 30px;
+        }
+        
+        .left-column {
+            background-color: rgba(245, 245, 245, 0.5);
+        }
+        
+        /* Section styles */
+        .section {
+            margin-bottom: 25px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+            border-bottom: 2px solid var(--secondary);
+            padding-bottom: 5px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-title i {
+            color: var(--accent);
+        }
+        
+        /* Content styles */
+        .section-content {
+            font-size: 14px;
+            color: var(--darkgray);
+            line-height: 1.5;
+            white-space: pre-wrap;
+        }
+        
+        .section-content p {
+            margin-bottom: 10px;
+        }
+        
+        /* Print styles */
+        @media print {
+            body {
+                background-color: white;
+                padding: 0;
+            }
+            
+            .resume-container {
+                box-shadow: none;
+                max-width: 100%;
+                min-height: auto;
+            }
+            
+            .left-column {
+                background-color: white;
+            }
+            
+            a {
+                color: var(--primary) !important;
+                text-decoration: none !important;
+            }
+            
+            .no-print {
+                display: none !important;
+            }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .resume-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                gap: 10px;
+            }
+        }
+        
+        /* Action buttons */
+        .action-buttons {
+            text-align: center;
+            margin: 20px auto;
+            max-width: 210mm;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: var(--primary);
+            color: white;
+            text-decoration: none;
+            border-radius: var(--border-radius);
+            transition: background-color 0.3s;
+        }
+        
+        .btn:hover {
+            background-color: var(--accent);
+        }
+    </style>
+</head>
+<body>
+    <div class="action-buttons no-print">
+        <button type="button" onclick="window.print()" class="btn">
+            <i class="fas fa-print"></i> Print/PDF
+        </button>
+        <a href="{{ url_for('form') }}" class="btn">
+            <i class="fas fa-edit"></i> Edit Resume
+        </a>
+        <form action="{{ url_for('generate_pdf') }}" method="post" style="display:inline;">
+            <input type="hidden" name="template" value="resume_template1.html">
+            <button type="submit" class="btn">
+                <i class="fas fa-file-pdf"></i> Download PDF
+            </button>
+        </form>
+
+    </div>
+
+    
+    <div class="resume-container">
+        <header class="header">
+            <h1>{{ data.name }}</h1>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <i class="fas fa-envelope"></i>
+                    <a href="mailto:{{ data.email }}">{{ data.email }}</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fas fa-phone"></i>
+                    <span>{{ data.phone }}</span>
+                </div>
+                {% if data.linkedin %}
+                <div class="contact-item">
+                    <i class="fab fa-linkedin"></i>
+                    <a href="{{ data.linkedin }}">{{ data.linkedin }}</a>
+                </div>
+                {% endif %}
+                {% if data.github %}
+                <div class="contact-item">
+                    <i class="fab fa-github"></i>
+                    <a href="{{ data.github }}">{{ data.github }}</a>
+                </div>
+                {% endif %}
+            </div>
+        </header>
+        
+        <div class="left-column">
+            {% if data.profile %}
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-user"></i>
+                    <span>Profile</span>
+                </div>
+                <div class="section-content">
+                    {{ data.profile }}
+                </div>
+            </section>
+            {% endif %}
+            
+            {% if data.skills %}
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-tools"></i>
+                    <span>Skills</span>
+                </div>
+                <div class="section-content">
+                    {{ data.skills }}
+                </div>
+            </section>
+            {% endif %}
+            
+            {% if data.languages %}
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-globe"></i>
+                    <span>Languages</span>
+                </div>
+                <div class="section-content">
+                    {{ data.languages }}
+                </div>
+            </section>
+            {% endif %}
+            
+            {% if data.achievements %}
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-award"></i>
+                    <span>Achievements</span>
+                </div>
+                <div class="section-content">
+                    {{ data.achievements }}
+                </div>
+            </section>
+            {% endif %}
+        </div>
+        
+        <div class="right-column">
+            {% if data.experience %}
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-briefcase"></i>
+                    <span>Experience</span>
+                </div>
+                <div class="section-content">
+                    {{ data.experience }}
+                </div>
+            </section>
+            {% endif %}
+            
+            {% if data.education %}
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-graduation-cap"></i>
+                    <span>Education</span>
+                </div>
+                <div class="section-content">
+                    {{ data.education }}
+                </div>
+            </section>
+            {% endif %}
+            
+            {% if data.projects %}
+            <section class="section">
+                <div class="section-title">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>Projects</span>
+                </div>
+                <div class="section-content">
+                    {{ data.projects }}
+                </div>
+            </section>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

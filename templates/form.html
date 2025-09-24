@@ -1,0 +1,119 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-4">
+    <h2 class="mb-4">Fill Resume Details</h2>
+    <form method="POST">
+        {{ form.hidden_tag() }}
+        
+        <div class="row">
+            <div class="col-md-6">
+                <h4 class="text-primary mb-3">Personal Information</h4>
+                
+                <div class="mb-3">
+                    {{ form.name.label(class="form-label") }}
+                    {{ form.name(class="form-control", placeholder="Your Full Name") }}
+                    {% for error in form.name.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.email.label(class="form-label") }}
+                    {{ form.email(class="form-control", placeholder="your.email@example.com") }}
+                    {% for error in form.email.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.phone.label(class="form-label") }}
+                    {{ form.phone(class="form-control", placeholder="+1 (555) 123-4567") }}
+                    {% for error in form.phone.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.linkedin.label(class="form-label") }}
+                    {{ form.linkedin(class="form-control", placeholder="https://linkedin.com/in/yourprofile") }}
+                    {% for error in form.linkedin.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.github.label(class="form-label") }}
+                    {{ form.github(class="form-control", placeholder="https://github.com/yourusername") }}
+                    {% for error in form.github.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.profile.label(class="form-label") }}
+                    {{ form.profile(class="form-control", rows=4, placeholder="Brief professional summary about yourself...") }}
+                    {% for error in form.profile.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.languages.label(class="form-label") }}
+                    {{ form.languages(class="form-control", rows=2, placeholder="English (Fluent), Spanish (Intermediate)...") }}
+                    {% for error in form.languages.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+            
+            <div class="col-md-6">
+                <h4 class="text-primary mb-3">Professional Details</h4>
+                
+                <div class="mb-3">
+                    {{ form.education.label(class="form-label") }}
+                    {{ form.education(class="form-control", rows=4, placeholder="Your educational background...") }}
+                    {% for error in form.education.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.skills.label(class="form-label") }}
+                    {{ form.skills(class="form-control", rows=3, placeholder="Technical skills, programming languages, tools...") }}
+                    {% for error in form.skills.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.experience.label(class="form-label") }}
+                    {{ form.experience(class="form-control", rows=4, placeholder="Your work experience...") }}
+                    {% for error in form.experience.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.projects.label(class="form-label") }}
+                    {{ form.projects(class="form-control", rows=4, placeholder="Notable projects you've worked on...") }}
+                    {% for error in form.projects.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+                
+                <div class="mb-3">
+                    {{ form.achievements.label(class="form-label") }}
+                    {{ form.achievements(class="form-control", rows=3, placeholder="Awards, certifications, accomplishments...") }}
+                    {% for error in form.achievements.errors %}
+                    <div class="text-danger">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <button type="submit" class="btn btn-primary btn-lg">{{ form.submit.label.text }}</button>
+        </div>
+    </form>
+</div>
+{% endblock %}

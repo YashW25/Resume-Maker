@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classic Resume - {{ data.name }}</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --primary: #2E5A88;
+    --secondary: #6CACE4;
+    --accent: #FF6B35;
+    --lightgray: #F5F5F5;
+    --darkgray: #424242;
+    --white: #FFFFFF;
+    --shadow: 0 2px 8px rgba(0,0,0,0.1);
+    --border-radius: 6px;
+}
+body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: var(--lightgray);
+    padding: 20px;
+    color: var(--darkgray);
+}
+.resume-container {
+    max-width: 800px;
+    margin: auto;
+    background: var(--white);
+    padding: 40px;
+    box-shadow: var(--shadow);
+    border: 2px solid var(--secondary);
+}
+.header {
+    text-align: center;
+    border-bottom: 3px solid var(--accent);
+    padding-bottom: 15px;
+    margin-bottom: 25px;
+}
+.header h1 {
+    font-size: 32px;
+    color: var(--primary);
+}
+.contact-info {
+    margin-top: 10px;
+    font-size: 14px;
+}
+.contact-info i {
+    color: var(--accent);
+    margin-right: 6px;
+}
+.section {
+    margin-bottom: 20px;
+}
+.section-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+    margin-bottom: 10px;
+    border-bottom: 2px solid var(--secondary);
+    padding-bottom: 4px;
+}
+.section-content {
+    font-size: 14px;
+    line-height: 1.6;
+}
+</style>
+</head>
+<body>
+<div class="resume-container">
+    <header class="header">
+        <h1>{{ data.name }}</h1>
+        <div class="contact-info">
+            <p><i class="fas fa-envelope"></i>{{ data.email }} | 
+               <i class="fas fa-phone"></i>{{ data.phone }} 
+               {% if data.linkedin %}| <i class="fab fa-linkedin"></i>{{ data.linkedin }}{% endif %}
+               {% if data.github %}| <i class="fab fa-github"></i>{{ data.github }}{% endif %}</p>
+        </div>
+    </header>
+
+    {% if data.profile %}
+    <section class="section">
+        <div class="section-title">Profile</div>
+        <div class="section-content">{{ data.profile }}</div>
+    </section>
+    {% endif %}
+
+    {% if data.experience %}
+    <section class="section">
+        <div class="section-title">Experience</div>
+        <div class="section-content">{{ data.experience }}</div>
+    </section>
+    {% endif %}
+
+    {% if data.education %}
+    <section class="section">
+        <div class="section-title">Education</div>
+        <div class="section-content">{{ data.education }}</div>
+    </section>
+    {% endif %}
+
+    {% if data.skills %}
+    <section class="section">
+        <div class="section-title">Skills</div>
+        <div class="section-content">{{ data.skills }}</div>
+    </section>
+    {% endif %}
+
+    {% if data.languages %}
+    <section class="section">
+        <div class="section-title">Languages</div>
+        <div class="section-content">{{ data.languages }}</div>
+    </section>
+    {% endif %}
+
+    {% if data.projects %}
+    <section class="section">
+        <div class="section-title">Projects</div>
+        <div class="section-content">{{ data.projects }}</div>
+    </section>
+    {% endif %}
+</div>
+</body>
+</html>
